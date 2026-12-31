@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division 3 School Finder</title>
+<meta name="description" content="Search all 423 Division 3 schools by sport, setting, size, selectivity and cost.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D93A1E'/><text x='16' y='22' font-family='sans-serif' font-weight='800' font-size='16' text-anchor='middle' fill='white'>D3</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <a class="logo" href="#find">Division 3 School Finder</a>
+  <nav aria-label="Main">
+    <a id="navFind" href="#find" aria-current>Find schools</a>
+    <a id="navSaved" class="saved" href="#saved"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h6l3 3h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z"/></svg><span class="long">Saved colleges</span> <b id="savedCount">0</b></a>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <h1>Your sport. Your experience.</h1>
+    <p>Search all 423 Division 3 schools by sport, league, setting, size, majors and cost.</p>
+    <p class="by">Built by Division 3 athletes</p>
+  </div>
+</section>
+<main id="finder">
+  <form id="filters" class="filters" role="search" aria-label="Filter schools">
+    <label class="field">Search<input id="q" type="search" placeholder="School, city or league" autocomplete="off"></label>
+    <label class="field">Sport<select id="sport"><option value="">Any sport</option></select></label>
+    <button type="button" id="more" class="btn line" aria-expanded="false" aria-controls="moreBox">More filters</button>
+    <div id="moreBox" class="morebox">
+      <label class="field">League<select id="conf"><option value="">Any league</option></select></label>
+      <label class="field">Location<select id="loc"><option value="">Anywhere</option></select></label>
+      <label class="field">Setting<select id="set"><option value="">Any setting</option><option>City</option><option>Suburb</option><option>College town</option><option>Rural</option></select></label>
+      <label class="field">Public or private<select id="type"><option value="">Either</option><option>Public</option><option>Private</option></select></label>
+      <label class="field">Known for<select id="focus"><option value="">Anything</option><option>STEM</option><option>Liberal arts</option><option>Health and nursing</option><option>Business</option><option>Arts</option><option>Education</option></select></label>
+      <label class="field">Full-time undergraduates<select id="size"><option value="">Any size</option><option value="0-1000">Under 1,000</option><option value="1000-2000">1,000 to 1,999</option><option value="2000-5000">2,000 to 4,999</option><option value="5000-999999">5,000 or more</option></select></label>
+      <label class="field">Selectivity<select id="admit"><option value="">Any level</option></select></label>
+      <label class="check"><input id="nr" type="checkbox" checked><span>Include schools with missing information</span></label>
+      <button type="reset" class="btn line">Clear filters</button>
+    </div>
+  </form>
+  <section id="results" class="results" tabindex="-1" aria-label="Results">
+    <div class="bar">
+      <h2 id="count" aria-live="polite">423 schools</h2>
+      <label class="sort">Sort by<select id="sort"><option value="name">School name</option><option value="small">Smallest first</option><option value="large">Largest first</option><option value="hard">Most selective first</option><option value="easy">Least selective first</option><option value="cheap">Lowest cost after aid</option></select></label>
+    </div>
+    <p id="league" class="league" hidden></p>
+    <ul id="list" class="cards"></ul>
+    <p id="empty" class="empty" hidden>No schools match all of these filters. Try a wider location or size.</p>
+    <button type="button" id="next" class="btn solid" hidden>Show more schools</button>
+    <noscript><p class="empty">This page needs JavaScript turned on to search schools.</p></noscript>
+  </section>
+</main>
+<section id="folder" class="folder" hidden aria-labelledby="folderTitle">
+  <h1 id="folderTitle">Saved colleges</h1>
+  <p>Track where you are with each school. This folder stays in this browser on this device.</p>
+  <div id="tabs" class="tabs" role="group" aria-label="Filter by status"></div>
+  <ul id="folderList" class="cards"></ul>
+  <p id="folderEmpty" class="empty">Your folder is empty. Press Save on any school to keep it here. <a href="#find">Find schools</a></p>
+</section>
+<section id="privacyPage" class="folder privacy" hidden aria-labelledby="privacyTitle">
+  <h1 id="privacyTitle">Privacy</h1>
+  <p>Division 3 School Finder is a free, non-commercial student project. It has no accounts, ads, payments, sponsors, affiliate links or paid features.</p>
+  <h2>What we collect</h2>
+  <p>We don't ask for your name, email, age, grades or any other personal information. There are no forms to submit, no cookies and no visitor tracking.</p>
+  <h2>What stays on your device</h2>
+  <p>When you save a college, your browser remembers it and its status on that device. We can't see your list. To delete it, remove each college from your folder or clear your browser's data for this site. On a shared computer, other people using the same browser can see your list.</p>
+  <h2>Links you share</h2>
+  <p>Your search and filters appear in the page address so you can bookmark them. Anyone you send that link to can see them. Your saved colleges are not included.</p>
+  <p>When someone opens or reloads a page with a search in its address, that address is sent to the company that hosts this site, so its logs may include the search words. Don't type personal information in the search box.</p>
+  <h2>Hosting and other websites</h2>
+  <p>The company that hosts this site may keep standard technical logs, such as IP addresses and the page addresses requested. Links to schools and other sources open other websites, which have their own privacy rules.</p>
+  <h2>Under 18?</h2>
+  <p>You can use everything here without sharing anything about yourself. Talk with a parent or guardian before giving your information to a school, coach or recruiting service.</p>
+  <p style="margin-top:28px">Last updated December 31, 2026. <a href="#find">Back to the school finder</a></p>
+</section>
+<footer>
+  <p class="notice">Free student project. Not affiliated with the NCAA or any school. Confirm all information with the school.</p>
+  <p>Built by Division 3 athletes. <a href="#privacy">Privacy</a></p>
+  <p><b>About financial aid.</b> Division 3 schools don't give athletic scholarships. Aid comes from grades, need and other programs. "Average cost after aid" is what first-year students who received grants paid for one year, with tuition, housing, food and books included. Yours will differ, so use the school's own calculator.</p>
+  <p><b>About setting.</b> These are federal location categories. "College town" means the school is in a small town outside a big metro area.</p>
+  <p><b>About "Known for".</b> This is based on the degrees students earned in 2023-24, not on reputation. STEM means at least 40% of bachelor's degrees were in science, technology, engineering or math. Liberal arts means at least 60% were in humanities, arts, social sciences, science or math, with no single field dominating. Health, business, arts and education mean at least 30%. A school can have a great program that isn't shown here.</p>
+  <div class="legal">
+  <h2>Legal notices</h2>
+  <p><b>Independent site.</b> Division 3 School Finder is a free, non-commercial student project with no ads, payments, sponsors, affiliate links or paid features. It is not affiliated with, sponsored by or endorsed by the National Collegiate Athletic Association (NCAA), any athletic conference, or any college or university listed here.</p>
+  <p><b>Trademarks.</b> School, team, conference and organization names are trademarks of their owners. They are used here only to identify those schools and organizations.</p>
+  <p><b>Accuracy.</b> Information is provided "as is" for general research, with no guarantee that it is complete, current or correct. Teams, costs and admission rates change. Confirm everything with the school before you make a decision. Nothing here is admissions, financial, legal or recruiting-rules advice, and nothing here promises admission, aid or a roster spot.</p>
+  <p><b>Data sources.</b> U.S. Department of Education: EADA, 2024-25 (teams and enrollment); IPEDS, Fall 2023 (admission rates and some enrollment), 2022-23 (financial aid) and 2023-24 (majors); College Scorecard (four second admission rates). The Department does not endorse this site. The school list, conferences and 2026-27 teams are adapted from <a href="https://en.wikipedia.org/wiki/List_of_NCAA_Division_III_institutions" target="_blank" rel="noopener noreferrer">Wikipedia's Division III list</a> and its conference pages, by Wikipedia contributors. That material was reorganized for this site and is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Data collected December 30, 2026.</p>
+  <p><b>Fonts.</b> Bricolage Grotesque and Figtree are used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">SIL Open Font License</a>.</p>
+  <p>© 2026 Division 3 School Finder. This covers the site's original design, text and code, not the names, facts and sourced material above.</p>
+  </div>
+</footer>
+<script src="data/schools.js"></script>
+<script src="js/finder.js"></script>
+</body>
+</html>
