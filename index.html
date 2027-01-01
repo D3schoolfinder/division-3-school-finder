@@ -6,18 +6,20 @@
 <title>Division 3 School Finder</title>
 <meta name="description" content="Search all 423 Division 3 schools by sport, setting, size, selectivity and cost.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D93A1E'/><text x='16' y='22' font-family='sans-serif' font-weight='800' font-size='16' text-anchor='middle' fill='white'>D3</text></svg>">
+<script src="js/access.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#results">Skip to results</a>
+<a class="skip" id="skip" href="#results">Skip to main content</a>
 <header class="top">
+  <a class="skip" href="#accessibility">Accessibility options</a>
   <a class="logo" href="#find">Division 3 School Finder</a>
   <nav aria-label="Main">
     <a id="navFind" href="#find" aria-current>Find schools</a>
     <a id="navSaved" class="saved" href="#saved"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h6l3 3h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z"/></svg><span class="long">Saved colleges</span> <b id="savedCount">0</b></a>
   </nav>
 </header>
-<section class="hero">
+<section class="hero" aria-label="Introduction">
   <div>
     <h1>Your sport. Your experience.</h1>
     <p>Search all 423 Division 3 schools by sport, league, setting, size, majors and cost.</p>
@@ -53,20 +55,22 @@
     <noscript><p class="empty">This page needs JavaScript turned on to search schools.</p></noscript>
   </section>
 </main>
-<section id="folder" class="folder" hidden aria-labelledby="folderTitle">
+<section id="folder" role="main" class="folder" hidden aria-labelledby="folderTitle">
   <h1 id="folderTitle">Saved colleges</h1>
   <p>Track where you are with each school. This folder stays in this browser on this device.</p>
   <div id="tabs" class="tabs" role="group" aria-label="Filter by status"></div>
+  <h2 class="unseen">Your list</h2>
   <ul id="folderList" class="cards"></ul>
   <p id="folderEmpty" class="empty">Your folder is empty. Press Save on any school to keep it here. <a href="#find">Find schools</a></p>
 </section>
-<section id="privacyPage" class="folder privacy" hidden aria-labelledby="privacyTitle">
+<section id="privacyPage" role="main" class="folder privacy" hidden aria-labelledby="privacyTitle">
   <h1 id="privacyTitle">Privacy</h1>
   <p>Division 3 School Finder is a free, non-commercial student project. It has no accounts, ads, payments, sponsors, affiliate links or paid features.</p>
   <h2>What we collect</h2>
   <p>We don't ask for your name, email, age, grades or any other personal information. There are no forms to submit, no cookies and no visitor tracking.</p>
   <h2>What stays on your device</h2>
   <p>When you save a college, your browser remembers it and its status on that device. We can't see your list. To delete it, remove each college from your folder or clear your browser's data for this site. On a shared computer, other people using the same browser can see your list.</p>
+  <p>If you change the display settings on the <a href="#accessibility">Accessibility</a> page, your browser remembers those on that device too. We can't see them. The reset button there deletes them.</p>
   <h2>Links you share</h2>
   <p>Your search and filters appear in the page address so you can bookmark them. Anyone you send that link to can see them. Your saved colleges are not included.</p>
   <p>When someone opens or reloads a page with a search in its address, that address is sent to the company that hosts this site, so its logs may include the search words. Don't type personal information in the search box.</p>
@@ -74,11 +78,57 @@
   <p>The company that hosts this site may keep standard technical logs, such as IP addresses and the page addresses requested. Links to schools and other sources open other websites, which have their own privacy rules.</p>
   <h2>Under 18?</h2>
   <p>You can use everything here without sharing anything about yourself. Talk with a parent or guardian before giving your information to a school, coach or recruiting service.</p>
-  <p style="margin-top:28px">Last updated December 31, 2026. <a href="#find">Back to the school finder</a></p>
+  <p style="margin-top:28px">Last updated January 1, 2027. <a href="#find">Back to the school finder</a></p>
+</section>
+<section id="accessPage" role="main" class="folder privacy" hidden aria-labelledby="accessTitle">
+  <h1 id="accessTitle">Accessibility</h1>
+  <p>Everyone should be able to use this site to find a school. Change how it looks here, or read how it works with a keyboard, screen reader or voice control.</p>
+  <h2>Display settings</h2>
+  <noscript><p>These settings need JavaScript turned on.</p></noscript>
+  <form id="display" class="display" hidden>
+    <fieldset><legend>Text size</legend>
+      <label class="check"><input type="radio" name="text" value="normal"><span>Normal</span></label>
+      <label class="check"><input type="radio" name="text" value="large"><span>Large</span></label>
+      <label class="check"><input type="radio" name="text" value="xlarge"><span>Extra large</span></label>
+    </fieldset>
+    <fieldset><legend>Colors</legend>
+      <label class="check"><input type="radio" name="colors" value="standard"><span>Standard</span></label>
+      <label class="check"><input type="radio" name="colors" value="contrast"><span>High contrast</span></label>
+      <label class="check"><input type="radio" name="colors" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <fieldset><legend>Font and spacing</legend>
+      <label class="check"><input type="radio" name="reading" value="standard"><span>Standard</span></label>
+      <label class="check"><input type="radio" name="reading" value="easy"><span>Plain font, more space</span></label>
+    </fieldset>
+    <button type="button" id="displayReset" class="btn line">Reset display settings</button>
+    <p id="displaySaid" role="status"></p>
+  </form>
+  <h2>Keyboard</h2>
+  <p>Everything works without a mouse.</p>
+  <ul class="plain">
+    <li><b>Tab</b> moves forward and <b>Shift + Tab</b> moves back. An outline shows where you are.</li>
+    <li><b>Enter</b> opens links. <b>Enter</b> or <b>Space</b> presses buttons and opens the Teams and Financial aid details sections.</li>
+    <li><b>Arrow keys</b> change a menu or a setting.</li>
+    <li>The first Tab on any page shows "Skip to main content". The next one shows "Accessibility options".</li>
+  </ul>
+  <p>On some Macs, you need to turn on keyboard navigation in the system or browser settings first.</p>
+  <h2>Screen readers and voice control</h2>
+  <ul class="plain">
+    <li>Pages use headings and landmarks. Each school name is a heading, so you can jump from school to school.</li>
+    <li>The number of matching schools is announced when you search or filter.</li>
+    <li>Buttons and links include the school's name, such as "Save Adrian College".</li>
+    <li>For voice control, say the words you see on the button.</li>
+  </ul>
+  <h2>Zoom, motion and sound</h2>
+  <p>You can also zoom with your browser, and the page rearranges to fit. The site follows your browser's text size and your device's high contrast setting. It has no animation, flashing, sound, video or time limits.</p>
+  <h2>Our goal and known limits</h2>
+  <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA. We have checked the site with automated tools and by keyboard. People who use screen readers or other assistive technology have not tested it yet, so there may be problems we missed.</p>
+  <p>Links to schools, cost calculators and sources open in a new tab. We don't control those websites, and some may be harder to use.</p>
+  <p style="margin-top:28px">Last updated January 1, 2027. <a href="#find">Back to the school finder</a></p>
 </section>
 <footer>
   <p class="notice">Free student project. Not affiliated with the NCAA or any school. Confirm all information with the school.</p>
-  <p>Built by Division 3 athletes. <a href="#privacy">Privacy</a></p>
+  <p>Built by Division 3 athletes. <a href="#privacy">Privacy</a> <a class="gap" href="#accessibility">Accessibility</a></p>
   <p><b>About financial aid.</b> Division 3 schools don't give athletic scholarships. Aid comes from grades, need and other programs. "Average cost after aid" is what first-year students who received grants paid for one year, with tuition, housing, food and books included. Yours will differ, so use the school's own calculator.</p>
   <p><b>About setting.</b> These are federal location categories. "College town" means the school is in a small town outside a big metro area.</p>
   <p><b>About "Known for".</b> This is based on the degrees students earned in 2023-24, not on reputation. STEM means at least 40% of bachelor's degrees were in science, technology, engineering or math. Liberal arts means at least 60% were in humanities, arts, social sciences, science or math, with no single field dominating. Health, business, arts and education mean at least 30%. A school can have a great program that isn't shown here.</p>

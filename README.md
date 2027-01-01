@@ -13,6 +13,7 @@ It is a plain website with no server, accounts, cookies or tracking.
 | `index.html` | The page's structure and text |
 | `css/style.css` | Colors, fonts and layout |
 | `js/finder.js` | Search, filters and saved colleges |
+| `js/access.js` | Display settings on the Accessibility page |
 | `data/schools.js` | The school data, kept apart from the code |
 
 To run it on your computer, download the files and open `index.html`.

@@ -194,7 +194,7 @@
         var r = el("div"); r.appendChild(el("dt", "", x[0])); r.appendChild(el("dd", "", x[1] === null ? "Not reported" : x[2](x[1]))); dl.appendChild(r);
       });
       d.appendChild(dl);
-      if (a.calc) d.appendChild(link(a.calc, "Estimate your cost")).setAttribute("aria-label", "Estimate your cost at " + m.name);
+      if (a.calc) d.appendChild(link(a.calc, "Estimate your cost")).setAttribute("aria-label", "Estimate your cost at " + m.name + " (opens in a new tab)");
     });
     d.appendChild(el("p", "src", "U.S. Dept. of Education, 2022-23"));
     return d;
@@ -223,20 +223,23 @@
     $("tabs").replaceChildren();
     if (mine.length) [""].concat(STATUS).forEach(function (t) {
       var n = mine.filter(function (s) { return !t || saved[s.id].status === t; }).length, b = el("button", "tab", (t || "All") + " " + n);
-      b.type = "button"; b.setAttribute("aria-pressed", t === tab); b.disabled = !n; b.onclick = function () { tab = t; drawFolder(); }; $("tabs").appendChild(b);
+      b.type = "button"; b.setAttribute("aria-pressed", t === tab); b.disabled = !n; b.onclick = function () { tab = t; drawFolder(); var on = $("tabs").querySelector("[aria-pressed=true]"); if (on) on.focus(); }; $("tabs").appendChild(b);
     });
     $("folderList").replaceChildren.apply($("folderList"), mine.filter(function (s) { return !tab || saved[s.id].status === tab; }).map(function (s) { var c = card(s, true); c.id = "f" + s.id; return c; }));
     $("folderEmpty").hidden = mine.length > 0;
     if (focusId) { var f = document.querySelector("#f" + CSS.escape(focusId) + " .status select"); if (f) f.focus(); }
   }
-  // Three views in one page: the finder, the saved folder and the privacy page.
-  function show() {
-    var v = location.hash === "#saved" ? "folder" : location.hash === "#privacy" ? "privacyPage" : "finder";
-    ["finder", "folder", "privacyPage"].forEach(function (id) { $(id).hidden = id !== v; });
+  // Four views in one page: the finder, the saved folder, the privacy page and the accessibility page.
+  function show(e) {
+    var v = location.hash === "#saved" ? "folder" : location.hash === "#privacy" ? "privacyPage" : location.hash === "#accessibility" ? "accessPage" : "finder";
+    ["finder", "folder", "privacyPage", "accessPage"].forEach(function (id) { $(id).hidden = id !== v; });
     document.querySelector(".hero").hidden = v !== "finder";
     [["navFind", "finder"], ["navSaved", "folder"]].forEach(function (x) { if (x[1] === v) $(x[0]).setAttribute("aria-current", "page"); else $(x[0]).removeAttribute("aria-current"); });
-    document.title = (v === "folder" ? "Saved colleges | " : v === "privacyPage" ? "Privacy | " : "") + "Division 3 School Finder";
+    document.title = (v === "folder" ? "Saved colleges | " : v === "privacyPage" ? "Privacy | " : v === "accessPage" ? "Accessibility | " : "") + "Division 3 School Finder";
     if (v === "folder") { tab = ""; drawFolder(); } else { $("folderList").replaceChildren(); if (v === "finder") draw(true); }
+    if (e) { // moving between pages: start the keyboard and screen reader at the new page's title
+      var h = document.querySelector(v === "finder" ? ".hero h1" : "#" + v + " h1"); h.tabIndex = -1; h.focus({preventScroll: true});
+    }
     window.scrollTo(0, 0);
   }
   function card(s, inFolder) {
@@ -256,17 +259,17 @@
     li.appendChild(teamBox(s));
     li.appendChild(aidBox(s));
     var acts = el("div", "acts"), save = el("button", "btn"); save.type = "button";
-    function paint() { var on = !!saved[s.id]; save.textContent = on ? "Saved" : "Save"; save.setAttribute("aria-pressed", on); save.setAttribute("aria-label", "Save " + s.name); }
+    function paint() { var on = !!saved[s.id]; save.textContent = on ? "Saved" : "Save"; save.setAttribute("aria-pressed", on); save.setAttribute("aria-label", save.textContent + " " + s.name); }
     save.onclick = function () { change(s.id, saved[s.id] ? null : "Interested"); paint(); };
     paint(); acts.appendChild(save);
     if (inFolder) {
       save.textContent = "Remove"; save.setAttribute("aria-label", "Remove " + s.name); save.removeAttribute("aria-pressed");
-      save.onclick = function () { change(s.id, null); drawFolder(); };
-      var lab = el("label", "field status", "Status"), sel = el("select"); STATUS.forEach(function (x) { option(sel, x, x); });
+      save.onclick = function () { change(s.id, null); drawFolder(); $("folderTitle").tabIndex = -1; $("folderTitle").focus(); };
+      var lab = el("label", "field status", "Status"), sel = el("select"); sel.setAttribute("aria-label", "Status for " + s.name); STATUS.forEach(function (x) { option(sel, x, x); });
       sel.value = saved[s.id].status; sel.onchange = function () { change(s.id, sel.value); drawFolder(s.id); };
       lab.appendChild(sel); li.insertBefore(lab, li.children[1]);
     }
-    s.members.forEach(function (m) { if (m.url) { var a = link(m.url, s.members.length > 1 ? m.name.replace(" College", "") + " website" : "School website"); a.className = "btn site"; a.setAttribute("aria-label", m.name + " website"); acts.appendChild(a); } });
+    s.members.forEach(function (m) { if (m.url) { var a = link(m.url, s.members.length > 1 ? m.name.replace(" College", "") + " website" : "School website"); a.className = "btn site"; a.setAttribute("aria-label", a.textContent + (s.members.length > 1 ? "" : ", " + m.name) + " (opens in a new tab)"); acts.appendChild(a); } });
     li.appendChild(acts);
     return li;
   }
@@ -286,9 +289,9 @@
   $("filters").addEventListener("reset", function () { setTimeout(draw, 0); });
   $("more").onclick = function () { var o = $("moreBox").classList.toggle("open"); this.setAttribute("aria-expanded", o); draw(true); };
   $("next").onclick = function () { var at = shown; shown += PAGE; draw(true); var c = $("list").children[at]; if (c) c.querySelector("button").focus(); };
-  document.querySelector(".skip").onclick = function (e) { // jump to the content of whichever page is showing
+  $("skip").onclick = function (e) { // jump to the content of whichever page is showing
     e.preventDefault();
-    var t = ["results", "folderTitle", "privacyTitle"].map($).filter(function (x) { return x.getClientRects().length; })[0];
+    var t = ["results", "folderTitle", "privacyTitle", "accessTitle"].map($).filter(function (x) { return x.getClientRects().length; })[0];
     t.tabIndex = -1; t.focus(); t.scrollIntoView();
   };
   window.addEventListener("storage", function (e) { // another tab changed the list
